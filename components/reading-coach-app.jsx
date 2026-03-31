@@ -300,6 +300,18 @@ export function ReadingCoachApp({ passages }) {
               <span className="record-button__dot" />
               <span>{isRecording ? "Stop" : "Record"}</span>
             </button>
+            {isRecording ? (
+              <div className="recording-indicator fade-in" aria-live="polite">
+                <span className="recording-indicator__label">Listening now</span>
+                <span className="recording-indicator__wave" aria-hidden="true">
+                  <span className="recording-indicator__bar" />
+                  <span className="recording-indicator__bar" />
+                  <span className="recording-indicator__bar" />
+                  <span className="recording-indicator__bar" />
+                  <span className="recording-indicator__bar" />
+                </span>
+              </div>
+            ) : null}
             <button className="button button-secondary" onClick={nextSentence} disabled={!session || !result.feedbackResult || allDone}>
               Next Sentence
             </button>
